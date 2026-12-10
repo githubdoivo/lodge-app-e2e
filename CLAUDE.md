@@ -1,6 +1,6 @@
 # lodge-app-e2e
 
-@~/projects/_context/rules/appdoivo.md
+Domain rules: appdoivo (from ~/projects/_context/rules/appdoivo.md, copied into CLAUDE.local.md by ~/bin/rules-sync)
 
 End-to-end tests for lodge-app. Sample data only (public repo).
 
