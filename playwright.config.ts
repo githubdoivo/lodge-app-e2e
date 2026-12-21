@@ -26,6 +26,6 @@ export default defineConfig({
   projects: [
     { name: 'api', grep: /@api/ },
     { name: 'iphone', grep: /@ui/, use: { ...devices['iPhone 13'] } },
-    { name: 'desktop', grep: /@ui/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'desktop', grep: /@ui/, use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows'] } } },
   ],
 });
