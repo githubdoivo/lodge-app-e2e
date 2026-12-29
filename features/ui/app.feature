@@ -6,6 +6,7 @@ Feature: Using the app as a guest
 
   @smoke
   Scenario: The Wall shows the hosts' posts
+    When I open the "plaza" room
     Then the Wall shows an announcement, a poll and a list of links
 
   Scenario: The Location link opens Google Maps for Braga
@@ -19,7 +20,7 @@ Feature: Using the app as a guest
     Then the Wall heading reads "what's going on here"
 
   Scenario Outline: Each Snatch night has its own look
-    When I open the "outfit" tab
+    When I open the "outfit" room
     And I pick the "<night>" night
     Then the page takes on the "<night>" look
 

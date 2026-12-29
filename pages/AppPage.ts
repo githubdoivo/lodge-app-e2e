@@ -47,12 +47,13 @@ export class AppPage {
     await this.skipTourIfShown();
   }
 
-  tab(name: string) {
-    return this.page.locator(`.tab[data-tab="${name}"]`);
+  /** The app is a house: each room opens from its own window. */
+  window(name: string) {
+    return this.page.locator(`.window[data-window="${name}"]`);
   }
 
-  async openTab(name: string) {
-    await this.tab(name).click();
+  async openRoom(name: string) {
+    await this.window(name).click();
     await expect(this.page.locator(`#tab-${name}`)).toBeVisible();
   }
 

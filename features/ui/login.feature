@@ -13,7 +13,8 @@ Feature: Logging in to the demo
   Scenario Outline: One tap logs in as the <role>
     When I tap the <role> demo key
     And I skip the welcome tour if it shows
-    Then I am in the app on the Wall
+    Then I am in front of the house, with every room's window
+    And the Wall opens from its window
 
     Examples:
       | role  |

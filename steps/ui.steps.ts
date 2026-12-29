@@ -22,8 +22,12 @@ When('I skip the welcome tour if it shows', async ({ app }) => {
   await app.skipTourIfShown();
 });
 
-Then('I am in the app on the Wall', async ({ app }) => {
-  await expect(app.tab('plaza')).toHaveClass(/active/);
+Then("I am in front of the house, with every room's window", async ({ app }) => {
+  for (const room of ['plaza', 'chat', 'memo', 'rata', 'outfit']) await expect(app.window(room)).toBeVisible();
+});
+
+Then('the Wall opens from its window', async ({ app }) => {
+  await app.openRoom('plaza');
   await expect(app.wallPosts().first()).toBeVisible();
 });
 
@@ -48,8 +52,8 @@ Then('the Wall heading reads {string}', async ({ app }, text: string) => {
   await expect(app.heroOfCurrentTab()).toHaveText(text);
 });
 
-When('I open the {string} tab', async ({ app }, name: string) => {
-  await app.openTab(name);
+When('I open the {string} room', async ({ app }, name: string) => {
+  await app.openRoom(name);
 });
 
 When('I pick the {string} night', async ({ app }, night: string) => {
